@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kerala Farming Assistant | കേരള കൃഷി സഹായി</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loader">
+            <div class="leaf"></div>
+            <div class="leaf"></div>
+            <div class="leaf"></div>
+        </div>
+        <p>Loading Kerala Farming Assistant...</p>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-seedling"></i>
+                <span class="logo-text">Krishi Mitram</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#chat" class="nav-link" data-section="chat">
+                    <i class="fas fa-comments"></i>
+                    <span>Chat Assistant</span>
+                </a>
+                <a href="#weather" class="nav-link" data-section="weather">
+                    <i class="fas fa-cloud-sun"></i>
+                    <span>Weather</span>
+                </a>
+                <a href="#profile" class="nav-link" data-section="profile">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Profile</span>
+                </a>
+            </div>
+            <div class="nav-actions">
+                <button class="language-toggle" id="languageToggle">
+                    <i class="fas fa-language"></i>
+                    <span id="currentLanguage">EN</span>
+                </button>
+                <button class="logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Login Section -->
+        <section id="login" class="section active">
+            <div class="login-container">
+                <div class="login-card">
+                    <div class="login-header">
+                        <i class="fas fa-seedling login-icon"></i>
+                        <h1 data-en="Kerala Farming Assistant" data-ml="കേരള കൃഷി സഹായി">Kerala Farming Assistant</h1>
+                        <p data-en="Your AI-powered farming companion" data-ml="നിങ്ങളുടെ AI കൃഷി സഹായി">Your AI-powered farming companion</p>
+                    </div>
+                    
+                    <div class="auth-tabs">
+                        <button class="tab-btn active" data-tab="login" data-en="Login" data-ml="ലോഗിൻ">Login</button>
+                        <button class="tab-btn" data-tab="register" data-en="Register" data-ml="രജിസ്റ്റർ">Register</button>
+                    </div>
+
+                    <!-- Login Form -->
+                    <form id="loginForm" class="auth-form">
+                        <div class="input-group">
+                            <i class="fas fa-phone"></i>
+                            <input type="tel" id="loginPhone" required placeholder="Phone Number" data-en-placeholder="Phone Number" data-ml-placeholder="ഫോൺ നമ്പർ">
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="loginPassword" required placeholder="Password" data-en-placeholder="Password" data-ml-placeholder="പാസ്‌വേഡ്">
+                        </div>
+                        <button type="submit" class="auth-btn" data-en="Login" data-ml="ലോഗിൻ">Login</button>
+                    </form>
+
+                    <!-- Register Form -->
+                    <form id="registerForm" class="auth-form hidden">
+                        <div class="input-group">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="registerName" required placeholder="Full Name" data-en-placeholder="Full Name" data-ml-placeholder="മുഴുവൻ പേര്">
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-phone"></i>
+                            <input type="tel" id="registerPhone" required placeholder="Phone Number" data-en-placeholder="Phone Number" data-ml-placeholder="ഫോൺ നമ്പർ">
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="registerEmail" placeholder="Email (Optional)" data-en-placeholder="Email (Optional)" data-ml-placeholder="ഇമെയിൽ (ഓപ്ഷണൽ)">
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="registerPassword" required placeholder="Password" data-en-placeholder="Password" data-ml-placeholder="പാസ്‌വേഡ്">
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <select id="registerDistrict" required>
+                                <option value="" data-en="Select District" data-ml="ജില്ല തിരഞ്ഞെടുക്കുക">Select District</option>
+                                <option value="Thiruvananthapuram">Thiruvananthapuram</option>
+                                <option value="Kollam">Kollam</option>
+                                <option value="Pathanamthitta">Pathanamthitta</option>
+                                <option value="Alappuzha">Alappuzha</option>
+                                <option value="Kottayam">Kottayam</option>
+                                <option value="Idukki">Idukki</option>
+                                <option value="Ernakulam">Ernakulam</option>
+                                <option value="Thrissur">Thrissur</option>
+                                <option value="Palakkad">Palakkad</option>
+                                <option value="Malappuram">Malappuram</option>
+                                <option value="Kozhikode">Kozhikode</option>
+                                <option value="Wayanad">Wayanad</option>
+                                <option value="Kannur">Kannur</option>
+                                <option value="Kasaragod">Kasaragod</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-seedling"></i>
+                            <input type="number" id="registerLandSize" required placeholder="Land Size (acres)" data-en-placeholder="Land Size (acres)" data-ml-placeholder="ഭൂമിയുടെ വലിപ്പം (ഏക്കർ)" step="0.1" min="0.1">
+                        </div>
+                        <button type="submit" class="auth-btn" data-en="Register" data-ml="രജിസ്റ്റർ">Register</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section">
+            <div class="container">
+                <div class="welcome-header">
+                    <h1 id="welcomeMessage" data-en="Welcome back!" data-ml="തിരിച്ചുവരവിനെ സ്വാഗതം!">Welcome back!</h1>
+                    <p id="todayDate"></p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-thermometer-half"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="currentTemp">--°C</h3>
+                            <p data-en="Current Temperature" data-ml="നിലവിലെ താപനില">Current Temperature</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="currentHumidity">--%</h3>
+                            <p data-en="Humidity" data-ml="ആർദ്രത">Humidity</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalCrops">--</h3>
+                            <p data-en="Active Crops" data-ml="സജീവ വിളകൾ">Active Crops</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="alertCount">--</h3>
+                            <p data-en="New Alerts" data-ml="പുതിയ അലേർട്ടുകൾ">New Alerts</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-cards">
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h2 data-en="Quick Actions" data-ml="ദ്രുത പ്രവർത്തനങ്ങൾ">Quick Actions</h2>
+                        </div>
+                        <div class="quick-actions">
+                            <button class="action-btn" data-action="chat">
+                                <i class="fas fa-comments"></i>
+                                <span data-en="Ask Assistant" data-ml="സഹായി ചോദിക്കുക">Ask Assistant</span>
+                            </button>
+                            <button class="action-btn" data-action="weather">
+                                <i class="fas fa-cloud-sun"></i>
+                                <span data-en="Check Weather" data-ml="കാലാവസ്ഥ പരിശോധിക്കുക">Check Weather</span>
+                            </button>
+                            <button class="action-btn" data-action="voice">
+                                <i class="fas fa-microphone"></i>
+                                <span data-en="Voice Chat" data-ml="വോയിസ് ചാറ്റ്">Voice Chat</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h2 data-en="Recent Alerts" data-ml="സമീപകാല അലേർട്ടുകൾ">Recent Alerts</h2>
+                        </div>
+                        <div id="recentAlerts" class="alerts-list">
+                            <!-- Alerts will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chat Section -->
+        <section id="chat" class="section">
+            <div class="chat-container">
+                <div class="chat-header">
+                    <div class="chat-title">
+                        <i class="fas fa-robot"></i>
+                        <h2 data-en="Farming Assistant" data-ml="കൃഷി സഹായി">Farming Assistant</h2>
+                    </div>
+                    <div class="chat-actions">
+                        <button id="voiceToggle" class="voice-btn">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                        <button id="clearChat" class="clear-btn">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="chatMessages" class="chat-messages">
+                    <!-- Chat messages will appear here -->
+                </div>
+
+                <div class="chat-input-container">
+                    <div class="chat-input-wrapper">
+                        <input type="text" id="chatInput" placeholder="Type your message..." data-en-placeholder="Type your message..." data-ml-placeholder="നിങ്ങളുടെ സന്ദേശം ടൈപ്പ് ചെയ്യുക...">
+                        <button id="sendMessage" class="send-btn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div class="voice-indicator" id="voiceIndicator">
+                        <div class="voice-animation">
+                            <div class="voice-bar"></div>
+                            <div class="voice-bar"></div>
+                            <div class="voice-bar"></div>
+                            <div class="voice-bar"></div>
+                        </div>
+                        <span data-en="Listening..." data-ml="കേൾക്കുന്നു...">Listening...</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Weather Section -->
+        <section id="weather" class="section">
+            <div class="container">
+                <div class="weather-header">
+                    <h1 data-en="Weather Information" data-ml="കാലാവസ്ഥാ വിവരങ്ങൾ">Weather Information</h1>
+                    <button id="refreshWeather" class="refresh-btn">
+                        <i class="fas fa-sync-alt"></i>
+                        <span data-en="Refresh" data-ml="പുതുക്കുക">Refresh</span>
+                    </button>
+                </div>
+
+                <div class="weather-current">
+                    <div class="weather-card main-weather">
+                        <div class="weather-icon">
+                            <i id="weatherIcon" class="fas fa-sun"></i>
+                        </div>
+                        <div class="weather-details">
+                            <h2 id="weatherLocation">Loading...</h2>
+                            <p id="weatherTemp">--°C</p>
+                            <p id="weatherCondition">--</p>
+                        </div>
+                        <div class="weather-extra">
+                            <div class="weather-extra-item">
+                                <i class="fas fa-tint"></i>
+                                <span id="weatherHumidity">--%</span>
+                            </div>
+                            <div class="weather-extra-item">
+                                <i class="fas fa-wind"></i>
+                                <span id="weatherWind">-- km/h</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="weather-forecast">
+                    <h3 data-en="7-Day Forecast" data-ml="7 ദിവസത്തെ പ്രവചനം">7-Day Forecast</h3>
+                    <div id="forecastContainer" class="forecast-container">
+                        <!-- Forecast will be populated here -->
+                    </div>
+                </div>
+
+                <div class="weather-recommendations">
+                    <h3 data-en="Farming Recommendations" data-ml="കാർഷിക ശുപാർശകൾ">Farming Recommendations</h3>
+                    <div id="weatherRecommendations" class="recommendations-list">
+                        <!-- Recommendations will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile" class="section">
+            <div class="container">
+                <div class="profile-header">
+                    <h1 data-en="Farmer Profile" data-ml="കർഷക പ്രൊഫൈൽ">Farmer Profile</h1>
+                    <button id="editProfile" class="edit-btn">
+                        <i class="fas fa-edit"></i>
+                        <span data-en="Edit" data-ml="എഡിറ്റ്">Edit</span>
+                    </button>
+                </div>
+
+                <div class="profile-content">
+                    <div class="profile-card">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="profile-info">
+                            <h2 id="profileName">--</h2>
+                            <p id="profileLocation">--</p>
+                            <p id="profilePhone">--</p>
+                        </div>
+                    </div>
+
+                    <div class="profile-details">
+                        <div class="detail-section">
+                            <h3 data-en="Farm Details" data-ml="കൃഷിയിടത്തിന്റെ വിവരങ്ങൾ">Farm Details</h3>
+                            <div class="detail-grid">
+                                <div class="detail-item">
+                                    <label data-en="Total Land Size" data-ml="മൊത്തം ഭൂവിസ്തൃതി">Total Land Size</label>
+                                    <span id="profileLandSize">--</span>
+                                </div>
+                                <div class="detail-item">
+                                    <label data-en="Soil Type" data-ml="മണ്ണിന്റെ തരം">Soil Type</label>
+                                    <span id="profileSoilType">--</span>
+                                </div>
+                                <div class="detail-item">
+                                    <label data-en="Irrigation Type" data-ml="ജലസേചന രീതി">Irrigation Type</label>
+                                    <span id="profileIrrigation">--</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="detail-section">
+                            <h3 data-en="Current Crops" data-ml="നിലവിലെ വിളകൾ">Current Crops</h3>
+                            <div id="profileCrops" class="crops-list">
+                                <!-- Crops will be populated here -->
+                            </div>
+                            <button id="addCrop" class="add-btn">
+                                <i class="fas fa-plus"></i>
+                                <span data-en="Add Crop" data-ml="വിള ചേർക്കുക">Add Crop</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Add Crop Modal -->
+    <div id="addCropModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 data-en="Add New Crop" data-ml="പുതിയ വിള ചേർക്കുക">Add New Crop</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <form id="addCropForm">
+                <div class="form-group">
+                    <label data-en="Crop Name" data-ml="വിളയുടെ പേര്">Crop Name</label>
+                    <input type="text" id="cropName" required>
+                </div>
+                <div class="form-group">
+                    <label data-en="Variety" data-ml="ഇനം">Variety</label>
+                    <input type="text" id="cropVariety">
+                </div>
+                <div class="form-group">
+                    <label data-en="Area (acres)" data-ml="വിസ്തൃതി (ഏക്കർ)">Area (acres)</label>
+                    <input type="number" id="cropArea" step="0.1" min="0.1" required>
+                </div>
+                <div class="form-group">
+                    <label data-en="Planting Date" data-ml="നടീൽ തീയതി">Planting Date</label>
+                    <input type="date" id="cropPlantingDate" required>
+                </div>
+                <div class="form-group">
+                    <label data-en="Expected Harvest Date" data-ml="പ്രതീക്ഷിക്കുന്ന വിളവെടുപ്പ് തീയതി">Expected Harvest Date</label>
+                    <input type="date" id="cropHarvestDate" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="cancel-btn" data-en="Cancel" data-ml="റദ്ദാക്കുക">Cancel</button>
+                    <button type="submit" class="save-btn" data-en="Save" data-ml="സേവ്">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast">
+        <div class="toast-content">
+            <i class="toast-icon"></i>
+            <span class="toast-message"></span>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/weather.js"></script>
+    <script src="js/profile.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
